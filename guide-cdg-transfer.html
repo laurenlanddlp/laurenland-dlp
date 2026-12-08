@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="canonical" href="https://laurenlanddlp.com/guide-cdg-transfer>
+<link rel="canonical" href="https://laurenlanddlp.com/guide-cdg-transfer">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -46,6 +46,7 @@
     <a href="index.html">Home</a>
     <a href="guides.html" class="is-active">Guides</a>
     <a href="park-bag.html">Park Bag</a>
+    <a href="work-with-me.html">Work With Me</a>
   </div>
 </nav>
 
@@ -60,6 +61,15 @@
 
 <!-- GUIDE ARTICLE -->
 <article class="guide-article">
+
+  <div class="video-embed">
+    <button class="video-embed__facade" type="button" data-video-id="AAbwfe-POH0" aria-label="Play the CDG Airport to Disneyland Paris by train video">
+      <img src="tn-cdg.jpg" alt="CDG Airport to Disneyland Paris by train video thumbnail" width="1280" height="720" loading="eager">
+      <span class="video-embed__play" aria-hidden="true"></span>
+    </button>
+    <p class="ig-embed__credit">Prefer to watch? Here's the full journey on YouTube.</p>
+  </div>
+
 
   <section class="step-card reveal">
     <div class="step-card__head">
@@ -166,6 +176,19 @@
   </div>
 </footer>
 
+<script>
+document.querySelectorAll('.video-embed__facade').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.videoId + '?autoplay=1&rel=0';
+    iframe.title = 'CDG Airport to Disneyland Paris by train';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+    btn.replaceWith(iframe);
+  });
+});
+</script>
 <script src="script.js"></script>
 </body>
 </html>

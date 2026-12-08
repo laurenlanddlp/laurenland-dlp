@@ -46,6 +46,7 @@
     <a href="index.html">Home</a>
     <a href="guides.html" class="is-active">Guides</a>
     <a href="park-bag.html">Park Bag</a>
+    <a href="work-with-me.html">Work With Me</a>
   </div>
 </nav>
 
@@ -63,6 +64,15 @@
 
 <!-- GUIDE ARTICLE -->
 <article class="guide-article">
+
+  <div class="video-embed">
+    <button class="video-embed__facade" type="button" data-video-id="zof245O4f7M" aria-label="Play the Top 10 Disneyland Paris snacks video">
+      <img src="tn-top10-snacks.jpg" alt="Top 10 Disneyland Paris snacks video thumbnail" width="1280" height="720" loading="eager">
+      <span class="video-embed__play" aria-hidden="true"></span>
+    </button>
+    <p class="ig-embed__credit">Prefer to watch? Here's the full countdown on YouTube.</p>
+  </div>
+
 
   <section class="snack-card reveal" style="border-top-color:var(--sky-dark)">
     <div class="snack-card__head">
@@ -206,6 +216,19 @@
   </div>
 </footer>
 
+<script>
+document.querySelectorAll('.video-embed__facade').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.videoId + '?autoplay=1&rel=0';
+    iframe.title = 'Top 10 Disneyland Paris snacks';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+    btn.replaceWith(iframe);
+  });
+});
+</script>
 <script src="script.js"></script>
 </body>
 </html>
