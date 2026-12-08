@@ -24,6 +24,13 @@
 .contact h2{font-family:var(--font-display);font-weight:400;font-size:2rem;margin:0 0 .6rem}
 .contact p{margin:0 0 1.4rem}
 @media(max-width:560px){.stats{grid-template-columns:1fr}}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:.6rem 0 1.4rem;text-align:left}
+.work--reels{margin-bottom:.4rem}
+.work__item p{margin:.8rem 0 0;line-height:1.4}
+.work__item .video-embed__play{width:56px;height:56px}
+.work__reel img{width:100%;height:auto;border:3px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--ink);transition:transform .15s ease}
+.work__reel:hover img{transform:translate(-2px,-2px)}
+@media(max-width:560px){.work.video-embed{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -105,11 +112,34 @@
       <span class="step-badge">⭐</span>
       <h2>See my work</h2>
     </div>
-    <ul class="menu-list">
-      <li><a href="https://youtu.be/5c0WgCJBQ_g" target="_blank" rel="noopener" style="text-decoration:underline">10 Biggest Disneyland Paris Mistakes</a> (32K+ views)</li>
-      <li><a href="https://youtu.be/zof245O4f7M" target="_blank" rel="noopener" style="text-decoration:underline">Top 10 Disneyland Paris Snacks</a> (26K+ views)</li>
-      <li><a href="https://youtu.be/KYNDepA40WQ" target="_blank" rel="noopener" style="text-decoration:underline">The Best Budget Hotel Near Disneyland Paris</a> (full tour)</li>
-    </ul>
+    <h3>On YouTube</h3>
+    <div class="work video-embed">
+      <div class="work__item">
+        <button class="video-embed__facade" type="button" data-video-id="KYNDepA40WQ" data-title="Best Budget Hotel" aria-label="Play Best Budget Hotel">
+          <img src="tn-moxy.jpg" alt="" width="640" height="360" loading="lazy">
+          <span class="video-embed__play" aria-hidden="true"></span>
+        </button>
+        <p><strong>Best Budget Hotel</strong><br>Full hotel tour</p>
+      </div>
+      <div class="work__item">
+        <button class="video-embed__facade" type="button" data-video-id="5c0WgCJBQ_g" data-title="10 Biggest Mistakes" aria-label="Play 10 Biggest Mistakes">
+          <img src="tn-top10-mistakes.jpg" alt="" width="640" height="360" loading="lazy">
+          <span class="video-embed__play" aria-hidden="true"></span>
+        </button>
+        <p><strong>10 Biggest Mistakes</strong><br>32K+ views</p>
+      </div>
+    </div>
+    <h3>On Instagram</h3>
+    <div class="work work--reels">
+      <a class="work__item work__reel" href="https://www.instagram.com/reel/DdRgxfqtZuQ/" target="_blank" rel="noopener">
+        <img src="reel-train-to-disney.jpg" alt="" width="404" height="570" loading="lazy">
+        <p><strong>Train to Disney</strong><br>53K+ views · Watch on Instagram</p>
+      </a>
+      <a class="work__item work__reel" href="https://www.instagram.com/reel/DeuRofsNhRh/" target="_blank" rel="noopener">
+        <img src="reel-budget-hotel.jpg" alt="" width="404" height="570" loading="lazy">
+        <p><strong>Best Budget Hotel</strong><br>26K+ views · Watch on Instagram</p>
+      </a>
+    </div>
   </section>
 
   <section class="step-card reveal" style="border-top-color:var(--teal-dark)">
@@ -145,6 +175,19 @@
   </div>
 </footer>
 
+<script>
+document.querySelectorAll('.video-embed__facade').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.videoId + '?autoplay=1&rel=0';
+    iframe.title = btn.dataset.title;
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+    btn.replaceWith(iframe);
+  });
+});
+</script>
 <script src="script.js"></script>
 </body>
 </html>
